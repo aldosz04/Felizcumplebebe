@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Fecha Correcta</title>
+
+<style>
+:root{
+  --bg1: #ffd6e8;
+  --bg2: #ffb7d3;
+  --pink: #ff4fa3;
+  --pink-2: #ff7ec7;
+  --accent: #ff2f89;
+  --text: #a02c62;
+}
+
+html,body{
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(var(--bg1), var(--bg2));
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.main-wrap {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ==================== CANDADO ==================== */
+
+.lock-container {
+  margin-top: 70px;
+}
+
+.candado {
+  width: 260px;
+  height: 260px;
+  background: var(--pink);
+  border-radius: 50%;
+  position: relative;
+  box-shadow: inset -6px -10px 18px rgba(255,255,255,0.6),
+              inset 6px 6px 18px rgba(0,0,0,0.2),
+              0 10px 20px rgba(0,0,0,0.25);
+}
+
+.arco {
+  width: 170px;
+  height: 170px;
+  border-radius: 90px;
+  border: 20px solid var(--pink-2);
+  border-bottom-color: transparent;
+  position: absolute;
+  top: -105px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: 0.6s ease;
+}
+
+.open .arco {
+  top: -180px;
+  transform: translateX(-50%) rotate(-25deg);
+}
+
+/* ==================== SCROLL FECHA ==================== */
+
+.dials {
+  position: absolute;
+  bottom: 35px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+
+.dial select {
+  width: 70px;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--accent);
+  text-align: center;
+  box-shadow: inset 0 3px 6px rgba(0,0,0,0.15),
+              0 4px 12px rgba(0,0,0,0.18);
+  background: white;
+}
+
+/* ==================== TEXTO ==================== */
+
+.pista {
+  margin-top: 140px;
+  font-size: 18px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ==================== BOTÓN ==================== */
+
+#nextBtn {
+  margin-top: 18px;
+  background: var(--accent);
+  color: white;
+  padding: 12px 36px;
+  border: none;
+  border-radius: 14px;
+  font-size: 19px;
+  opacity: 0.5;
+  cursor: not-allowed;
+  transition: 0.3s;
+}
+
+#nextBtn.enabled {
+  opacity: 1;
+  cursor: pointer;
+  transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-wrap">
+  <div class="lock-container">
+    <div class="candado" id="candado">
+      <div class="arco"></div>
+
+      <div class="dials">
+        <!-- DÍA -->
+        <div class="dial">
+          <select id="day" onchange="validate()">
+            <script>
+              for(let i=1;i<=31;i++){
+                document.write(`<option value="${String(i).padStart(2,'0')}">${String(i).padStart(2,'0')}</option>`);
+              }
+            </script>
+          </select>
+        </div>
+
+        <!-- MES -->
+        <div class="dial">
+          <select id="month" onchange="validate()">
+            <script>
+              for(let i=1;i<=12;i++){
+                document.write(`<option value="${String(i).padStart(2,'0')}">${String(i).padStart(2,'0')}</option>`);
+              }
+            </script>
+          </select>
+        </div>
+
+        <!-- AÑO -->
+        <div class="dial">
+          <select id="year" onchange="validate()">
+            <script>
+              for(let i=0;i<=99;i++){
+                document.write(`<option value="${String(i).padStart(2,'0')}">${String(i).padStart(2,'0')}</option>`);
+              }
+            </script>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="pista">Pista: La fecha en que nos conocimos 💗</div>
+
+  <button id="nextBtn" onclick="openLock()">Siguiente</button>
+</div>
+
+<script>
+function validate() {
+  const d = document.getElementById("day").value;
+  const m = document.getElementById("month").value;
+  const y = document.getElementById("year").value;
+  const btn = document.getElementById("nextBtn");
+
+  if (d === "04" && m === "07" && y === "20") {
+    btn.classList.add("enabled");
+  } else {
+    btn.classList.remove("enabled");
+  }
+}
+
+function openLock() {
+  const btn = document.getElementById("nextBtn");
+  const lock = document.getElementById("candado");
+
+  if (!btn.classList.contains("enabled")) return;
+
+  lock.classList.add("open");
+
+  setTimeout(() => {
+    window.location.href = "cumple.html";
+  }, 900);
+}
+</script>
+
+</body>
+</html>
